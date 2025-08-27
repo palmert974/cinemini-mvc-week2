@@ -1,0 +1,32 @@
+@* 
+   NAVBAR PARTIAL VIEW
+   Extracted from _Layout.cshtml to promote reusability and separation of concerns
+   
+   CHANGES MADE:
+   1. Added navbar-toggler button for mobile responsiveness
+   2. Added Home link to navigation
+   3. Added Privacy link to navigation
+   4. Used in _Layout.cshtml with: @await Html.PartialAsync("_NavBar")
+*@
+
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
+    <div class="container">
+        <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CineMini 🎬</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-collapse collapse" id="navbarNav">
+            <ul class="navbar-nav flex-grow-1">
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-controller="Home" asp-action="Movies">Movies</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

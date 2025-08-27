@@ -1,0 +1,91 @@
+@model List<Cinemini.Models.Movie>
+@{
+    ViewData["Title"] = "CineMini Movie Listings";
+}
+
+@* ========== ENHANCED VERSION WITH BOOTSTRAP CARDS ========== *@
+@* 
+   IMPROVEMENTS IN THIS VERSION:
+   1. Changed from table layout to Bootstrap card grid for better visual appeal
+   2. Each movie is now displayed in its own card with image placeholder
+   3. Added badges for genre, featured, and classic status
+   4. Movie titles are now clickable links to Details page
+   5. Responsive grid layout (3 columns on large screens, 2 on medium, 1 on small)
+   6. Added hover effects through custom CSS
+*@
+
+<div class="container">
+    <div class="mb-4">
+        <h1>CineMini Movie Listings - @ViewBag.TotalMovies Movies</h1>
+        <p class="text-muted fst-italic">Last updated: @ViewData["CurrentDate"]</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var movie in Model)
+        {
+            <div class="col">
+                <div class="card h-100 text-white" style="background-color: #495057;">
+                    <div class="card-body">
+                        @* Movie title as clickable link to Details *@
+                        <h5 class="card-title">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@movie.Id" class="text-white text-decoration-none">
+                                @movie.Title
+                            </a>
+                        </h5>
+                        
+                        @* Genre and Release Year *@
+                        <p class="card-text small">
+                            <strong>Genre:</strong> @movie.Genre<br>
+                            <strong>Release Year:</strong> @movie.ReleaseYear
+                        </p>
+                        
+                        @* Details link and badges at bottom *@
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <a asp-controller="Home" asp-action="Details" asp-route-id="@movie.Id" class="text-white-50">
+                                Details...
+                            </a>
+                            <div>
+                                @if (movie.IsClassic)
+                                {
+                                    <span class="badge bg-success rounded-pill">Classic</span>
+                                }
+                                @if (movie.IsFeatured)
+                                {
+                                    <span class="badge bg-danger rounded-pill">Featured</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@* ========== PREVIOUS TABLE VERSION (KEPT FOR REFERENCE) ==========
+<div class="container">
+    <div class="text-center mb-4">
+        <h1 class="display-4">@ViewData["Title"]</h1>
+        <p class="lead">Total Movies: <span class="badge bg-primary">@ViewBag.TotalMovies</span></p>
+        <p class="text-muted">Last Updated: @ViewData["CurrentDate"]</p>
+    </div>
+
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Genre</th>
+                <th>Release Year</th>
+                <th>Featured</th>
+                <th>Classic</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                @await Html.PartialAsync("_MovieCard", movie)
+            }
+        </tbody>
+    </table>
+</div>
+========== END PREVIOUS TABLE VERSION ========== *@

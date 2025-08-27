@@ -1,0 +1,49 @@
+@model Cinemini.Models.Movie
+
+@* ========== BEFORE: SIMPLE TABLE ROW VERSION ========== 
+<tr>
+    <td>@Model.Title</td>
+    <td>@Model.Genre</td>
+    <td>@Model.ReleaseYear</td>
+    <td>@(Model.IsFeatured ? "Yes" : "No")</td>
+    <td>@(Model.IsClassic ? "Yes" : "No")</td>
+</tr>
+========== END BEFORE ========== *@
+
+@* ========== AFTER: BOOTSTRAP CARD WITH STYLING ========== *@
+<tr>
+    <td>
+        @* Added link to Details page *@
+        <a asp-controller="Home" asp-action="Details" asp-route-id="@Model.Id" 
+           class="text-decoration-none fw-bold">
+            @Model.Title
+        </a>
+    </td>
+    <td>
+        @* Genre now has badge styling *@
+        <span class="badge bg-secondary">@Model.Genre</span>
+    </td>
+    <td>@Model.ReleaseYear</td>
+    <td>
+        @* Featured now uses colored badge instead of Yes/No *@
+        @if (Model.IsFeatured)
+        {
+            <span class="badge bg-warning text-dark">⭐ Featured</span>
+        }
+        else
+        {
+            <span class="text-muted">—</span>
+        }
+    </td>
+    <td>
+        @* Classic now uses colored badge instead of Yes/No *@
+        @if (Model.IsClassic)
+        {
+            <span class="badge bg-info">🎬 Classic</span>
+        }
+        else
+        {
+            <span class="text-muted">—</span>
+        }
+    </td>
+</tr>

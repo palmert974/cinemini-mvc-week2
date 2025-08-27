@@ -1,0 +1,61 @@
+@model Cinemini.Models.Movie
+@{
+    ViewData["Title"] = $"{Model.Title} - Details";
+}
+
+@* ========== SIMPLE DETAILS VIEW - Week 2 Assignment ========== *@
+@* 
+   Basic implementation as per requirements:
+   - Receives single Movie object from Details action
+   - Displays movie information using Bootstrap classes
+   - Provides navigation back to movie list
+*@
+
+<div class="container mt-4">
+    <h1>Movie Details</h1>
+    
+    @* Simple Bootstrap card to display movie info *@
+    <div class="card mt-3" style="background-color: #495057;">
+        <div class="card-body text-white">
+            <h2 class="card-title">@Model.Title</h2>
+            
+            @* Basic movie information using list group *@
+            <ul class="list-group list-group-flush bg-transparent">
+                <li class="list-group-item bg-transparent text-white">
+                    <strong>Genre:</strong> @Model.Genre
+                </li>
+                <li class="list-group-item bg-transparent text-white">
+                    <strong>Release Year:</strong> @Model.ReleaseYear
+                </li>
+                <li class="list-group-item bg-transparent text-white">
+                    <strong>Movie ID:</strong> @Model.Id
+                </li>
+            </ul>
+            
+            @* Badges for Featured and Classic status *@
+            <div class="mt-3">
+                @if (Model.IsFeatured)
+                {
+                    <span class="badge bg-danger me-2">Featured</span>
+                }
+                @if (Model.IsClassic)
+                {
+                    <span class="badge bg-success">Classic</span>
+                }
+                @if (!Model.IsFeatured && !Model.IsClassic)
+                {
+                    <span class="badge bg-secondary">Standard</span>
+                }
+            </div>
+            
+            @* Simple back button *@
+            <div class="mt-4">
+                <a asp-controller="Home" asp-action="Movies" class="btn btn-primary">
+                    ← Back to Movie List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ========== END SIMPLE DETAILS VIEW ========== *@

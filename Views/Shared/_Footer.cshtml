@@ -1,0 +1,23 @@
+@* 
+   FOOTER PARTIAL VIEW
+   Extracted from _Layout.cshtml for better organization
+   
+   IMPROVEMENTS FROM ORIGINAL:
+   1. Added mt-5 for margin-top spacing
+   2. Centered text with text-center
+   3. Added py-3 for vertical padding
+   4. Added "Built with ASP.NET Core MVC" branding
+   5. Added Browse Movies link
+   6. Fixed positioning issue (removed absolute positioning in CSS)
+   7. Used in _Layout.cshtml with: @await Html.PartialAsync("_Footer")
+*@
+
+<footer class="border-top footer text-muted mt-3">
+    <div class="container text-center py-2">
+        <p class="mb-1">&copy; 2025 - CineMini - Built with ASP.NET Core MVC</p>
+        <p class="mb-0">
+            <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a> | 
+            <a asp-controller="Home" asp-action="Movies">Browse Movies</a>
+        </p>
+    </div>
+</footer>

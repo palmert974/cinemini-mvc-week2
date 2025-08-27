@@ -1,0 +1,31 @@
+/* Basic layout only - no custom styles */
+html {
+  font-size: 14px;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Flex layout to push footer down */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content takes up available space */
+main {
+  flex: 1 0 auto;
+}
+
+/* Footer sticks to bottom */
+.footer {
+  flex-shrink: 0;
+  line-height: 40px;
+  margin-top: auto;
+  padding: 0.5rem 0;
+}
