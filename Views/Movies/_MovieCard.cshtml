@@ -1,6 +1,10 @@
 @model Cinemini.Models.Movie
 
-@* ========== BEFORE: SIMPLE TABLE ROW VERSION ========== 
+@* ========== PROGRESSION OF STYLING ========== *@
+@* This file shows the evolution from basic table to Bootstrap styling *@
+
+@* STEP 1 - ORIGINAL: Basic table row without any styling *@
+@* 
 <tr>
     <td>@Model.Title</td>
     <td>@Model.Genre</td>
@@ -8,9 +12,9 @@
     <td>@(Model.IsFeatured ? "Yes" : "No")</td>
     <td>@(Model.IsClassic ? "Yes" : "No")</td>
 </tr>
-========== END BEFORE ========== *@
+*@
 
-@* ========== AFTER: BOOTSTRAP CARD WITH STYLING ========== *@
+@* STEP 2 - CURRENT: Table row with Bootstrap badges and link (Used when table layout was active) *@
 <tr>
     <td>
         @* Added link to Details page *@

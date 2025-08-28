@@ -22,7 +22,7 @@ namespace Cinemini.Controllers
        ✓ Movie titles as clickable links
        ✓ Partial views for navbar and footer
     ========================================================== */
-    
+
     // HomeController inherits from Controller base class for MVC functionality
     public class HomeController : Controller
     {
@@ -35,13 +35,12 @@ namespace Cinemini.Controllers
             _logger = logger;
         }
 
-        // HTTP GET attribute maps this to route "/movies"
-        // This creates a custom route instead of default /Home/Movies
+        // ========== MOVIES ACTION - CORE REQUIREMENT ==========
+        // Creates list of 12 movies and demonstrates 3 ways to pass data to view
         [HttpGet("/movies")]
         public IActionResult Movies()
         {
-            // Create in-memory list of Movie objects
-            // In real app, this would come from a database
+            // REQUIREMENT: Create hard-coded list of 12 Movie objects
             var movies = new List<Movie>
             {
                 new Movie
@@ -154,37 +153,26 @@ namespace Cinemini.Controllers
                 },
             };
 
-            // ViewData: Dictionary-based way to pass data to view
-            // Used for simple values like strings and dates
-            ViewData["Title"] = "CineMini Movie Listings"; // Page title
-            ViewData["CurrentDate"] = DateTime.Now.ToShortDateString(); // Today's date
+            // REQUIREMENT: Demonstrate 3 ways to pass data to view
+            
+            // METHOD 1 - ViewData (Dictionary-based)
+            ViewData["Title"] = "CineMini Movie Listings";              // Page title
+            ViewData["CurrentDate"] = DateTime.Now.ToShortDateString();  // Current date
 
-            /* BOOTSTRAP COLOR REFERENCE FOR VIEWS:
-               bg-primary = Blue (#0d6efd)
-               bg-success = Green (#198754)
-               bg-danger = Red (#dc3545)
-               bg-warning = Yellow/Gold (#ffc107)
-               bg-info = Cyan/Light Blue (#0dcaf0)
-               bg-dark = Dark Gray (#212529)
-               bg-light = Light Gray (#f8f9fa)
-               text-muted = Gray text
-               In dark mode, colors auto-adjust for contrast! */
+            // METHOD 2 - ViewBag (Dynamic property)
+            ViewBag.TotalMovies = movies.Count;                          // Movie count
 
-            // ViewBag: Dynamic property for passing data to view
-            // Alternative to ViewData, uses dynamic typing
-            ViewBag.TotalMovies = movies.Count; // Total count of movies
-
-            // Pass the movies list as strongly-typed model to the view
-            // The view will receive this as @model List<Movie>
-            // Specify path since view is in Views/Movies/ not Views/Home/
+            // METHOD 3 - Strongly-typed Model
+            // Pass the entire List<Movie> to the view
+            // View receives this as @model List<Cinemini.Models.Movie>
             return View("~/Views/Movies/Movies.cshtml", movies);
         }
 
-        // ========== DETAILS ACTION (NEW) ==========
-        // HTTP GET: /Home/Details/5 (where 5 is the movie ID)
-        // Purpose: Display detailed information about a single movie
-        // Note: We're duplicating the movie list here for simplicity
-        //       In a real app, this would come from a shared service or database
+        // ========== DETAILS ACTION - JAM-MASTER CHALLENGE ==========
+        // Creates Details(int id) action that:
+        // 1. Receives movie ID from URL
+        // 2. Finds matching movie from list
+        // 3. Passes single Movie object to Details view
         [HttpGet]
         public IActionResult Details(int id)
         {
